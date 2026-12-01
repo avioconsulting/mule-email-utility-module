@@ -3,3 +3,7 @@
 target/
 *.iml
 anypoint-pom.xml
+.flattened-pom.xml
+docs/*/mule-email-utility-documentation.adoc
+docs/*/mule-email-utility-documentation.html
+    
