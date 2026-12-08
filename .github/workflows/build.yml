@@ -28,7 +28,11 @@ jobs:
 
   Release-Maven:
     needs: Build-Maven
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !contains(needs.Build-Maven.outputs.app-version, 'SNAPSHOT')
+    if: >-
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      needs.Build-Maven.outputs.app-version != '' &&
+      !contains(needs.Build-Maven.outputs.app-version, 'SNAPSHOT')
     permissions:
       contents: write
       issues: write
