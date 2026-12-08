@@ -1,0 +1,90 @@
+project:
+  name: mule-email-utility-module
+  description: Generates encoded RFC 2822 email messages for Mule applications.
+  longDescription: |
+    This Mule extension builds RFC 2822 email messages and returns them as
+    URL-safe Base64 for APIs such as the Gmail API.
+
+  links:
+    homepage: https://github.com/avioconsulting/mule-email-utility-module
+    documentation: https://github.com/avioconsulting/mule-email-utility-module#readme
+    license: https://github.com/avioconsulting/mule-email-utility-module/blob/main/LICENSE
+  authors:
+    - Adam DesJardin
+    - Dileep Kumar
+  license: BSD-2-Clause
+  inceptionYear: "2023"
+  tags:
+    - mule
+    - email
+    - mime
+  java:
+    groupId: com.avioconsulting.mule
+    version: 8
+
+release:
+  github:
+    owner: 'avioconsulting'
+    overwrite: true
+    draft: false
+    sign: true
+    releaseName: '{{tagName}}'
+    skipTag: false
+    milestone:
+      close: true
+      name: '{{tagName}}'
+    issues:
+      enabled: true
+      comment: '🎉 This issue has been resolved in `{{tagName}}` ([Release Notes]({{releaseNotesUrl}}))'
+      applyMilestone: ALWAYS
+      label:
+        name: released
+        color: '#008000'
+        description: Issue has been released
+    changelog:
+      skipMergeCommits: true
+      formatted: ALWAYS
+      preset: conventional-commits
+      format: '- {{commitShortHash}} {{commitTitle}}'
+      contributors:
+        format: '- {{contributorName}}{{#contributorUsernameAsLink}} ({{.}}){{/contributorUsernameAsLink}}'
+      labelers:
+        - label: 'bot-commits'
+          contributor: 'regex:^.*(\[bot\])$'
+        - label: 'dependencies'
+          title: 'deps:'
+          order: 130
+      excludeLabels:
+        - 'bot-commits'
+      categories:
+        - title: '⚙️  Dependencies'
+          key: 'dependencies'
+          order: 80
+          labels:
+            - 'dependencies'
+      hide:
+        categories:
+          - 'merge'
+        contributors:
+          - 'GitHub'
+          - '^.*(\[bot\])$'
+      replacers:
+        - search: 'feat: '
+        - search: 'fix: '
+        - search: 'chore: '
+        - search: 'deps: '
+        - search: 'test: '
+        - search: 'docs: '
+
+checksum:
+  individual: true
+
+signing:
+  active: ALWAYS
+  armored: true
+  mode: MEMORY
+
+distributions:
+  mule-email-utility:
+    artifacts:
+      - path: target/mule-email-utility-{{projectVersion}}-mule-plugin.jar
